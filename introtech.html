@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intro Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off: #f8f7f4;
+  --ink: #111111;
+  --mid: #555555;
+  --faint: #e8e6e1;
+  --green: #1a6b3c;
+  --green-light: #e8f2ec;
+  --line: rgba(17,17,17,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3.5rem;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--green); font-style: italic; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--mid);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-btn {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--green);
+  padding: 0.6rem 1.5rem;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+.nav-btn:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 10rem 3.5rem 5rem;
+  background: var(--off);
+  border-bottom: 1px solid var(--line);
+}
+.hero-tag {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 2rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 820px;
+  color: var(--ink);
+}
+.hero h1 em { font-style: italic; color: var(--green); }
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  gap: 2rem;
+}
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mid);
+  max-width: 480px;
+  font-weight: 300;
+}
+.hero-cta { flex-shrink: 0; display: flex; align-items: center; gap: 1rem; }
+.btn-primary {
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--white); background: var(--ink);
+  padding: 0.9rem 2rem; text-decoration: none;
+  border-radius: 2px; transition: background 0.2s; white-space: nowrap;
+}
+.btn-primary:hover { background: var(--green); }
+.btn-ghost {
+  font-size: 0.82rem; font-weight: 400; color: var(--mid);
+  text-decoration: none; padding: 0.9rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+}
+.btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+/* SHARED */
+.section { padding: 7rem 3.5rem; border-bottom: 1px solid var(--line); }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.label {
+  font-size: 0.7rem; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1.5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--ink);
+}
+
+/* OVERVIEW */
+.overview { background: var(--white); }
+.overview-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start; margin-top: 4rem;
+}
+.overview-left .section-title { margin-bottom: 1.5rem; }
+.overview-left p { font-size: 1rem; line-height: 1.8; color: var(--mid); margin-bottom: 1.2rem; }
+.overview-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+}
+.stat { background: var(--white); padding: 2rem 1.8rem; transition: background 0.2s; }
+.stat:hover { background: var(--off); }
+.stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--ink); line-height: 1;
+  letter-spacing: -0.02em; margin-bottom: 0.5rem;
+}
+.stat .num em { font-style: italic; color: var(--green); }
+.stat .desc { font-size: 0.82rem; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+/* AIM & MISSION */
+.aim-mission { background: var(--off); }
+.am-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 4rem;
+}
+.am-card { background: var(--off); padding: 3rem; transition: background 0.25s; }
+.am-card:hover { background: var(--white); }
+.am-card .label { margin-bottom: 1.2rem; }
+.am-card .section-title { font-size: 2rem; margin-bottom: 1.2rem; }
+.am-card p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); }
+.am-card .highlight {
+  display: block;
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.15rem; color: var(--ink);
+  margin-top: 1.5rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line); line-height: 1.5;
+}
+
+/* ABOUT */
+.about { background: var(--ink); color: var(--white); }
+.about .label { color: #6dbf8a; }
+.about .section-title { color: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 6rem; align-items: start; margin-top: 4rem;
+}
+.about-left .section-title { margin-bottom: 1.8rem; }
+.about-left p { font-size: 0.95rem; line-height: 1.85; color: rgba(255,255,255,0.5); margin-bottom: 1.2rem; }
+.about-left p strong { color: var(--white); font-weight: 500; }
+.value-row {
+  display: flex; align-items: flex-start; gap: 1.5rem;
+  padding: 1.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.value-row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.value-num { font-size: 0.65rem; letter-spacing: 0.1em; color: #6dbf8a; padding-top: 0.2rem; flex-shrink: 0; }
+.value-text h4 { font-size: 0.9rem; font-weight: 500; color: var(--white); margin-bottom: 0.4rem; }
+.value-text p { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.4); margin: 0; }
+
+/* WHAT WE OFFER */
+.offer { background: var(--white); }
+.offer-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end; margin-bottom: 4rem;
+}
+.offer-intro p { font-size: 1rem; line-height: 1.8; color: var(--mid); align-self: flex-end; }
+.offer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+}
+.offer-card { background: var(--white); padding: 2.5rem; transition: background 0.25s; }
+.offer-card:hover { background: var(--green-light); }
+.offer-card:hover .oc-icon { background: var(--green); color: var(--white); }
+.oc-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--off); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; margin-bottom: 1.5rem; transition: background 0.25s, color 0.25s;
+}
+.oc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 0.7rem; line-height: 1.2;
+}
+.oc-body { font-size: 0.85rem; line-height: 1.75; color: var(--mid); }
+
+/* APPLY */
+.apply { background: var(--off); }
+.apply-layout {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 6rem; align-items: start; margin-top: 4rem;
+}
+.apply-left .section-title { margin-bottom: 1.2rem; }
+.apply-left p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); margin-bottom: 2rem; }
+.apply-promise { padding: 1.5rem; background: var(--white); border: 1px solid var(--line); }
+.apply-promise p { font-size: 0.78rem; line-height: 2; color: var(--mid); margin: 0; }
+.apply-promise p span { color: var(--green); font-weight: 500; }
+
+/* FORM */
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.f-row.solo { grid-template-columns: 1fr; }
+.field { display: flex; flex-direction: column; gap: 0.45rem; }
+.field label { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+.field input, .field select, .field textarea {
+  font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 300;
+  color: var(--ink); background: var(--white); border: 1px solid var(--line);
+  border-radius: 2px; padding: 0.8rem 1rem; outline: none;
+  transition: border-color 0.2s; width: 100%;
+  appearance: none; -webkit-appearance: none;
+}
+.field input::placeholder, .field textarea::placeholder { color: #bbb; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); }
+.field textarea { resize: vertical; min-height: 100px; }
+.field select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem;
+}
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 1rem; }
+.check-item {
+  display: flex; align-items: center; gap: 0.6rem; cursor: pointer;
+  padding: 0.6rem 0.8rem; border: 1px solid var(--line);
+  background: var(--white); border-radius: 2px; transition: border-color 0.2s;
+}
+.check-item:hover { border-color: var(--green); }
+.check-item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 14px; height: 14px; border: 1.5px solid #ccc;
+  border-radius: 2px; background: transparent; cursor: pointer;
+  flex-shrink: 0; position: relative; transition: all 0.15s;
+}
+.check-item input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+.check-item input[type="checkbox"]:checked::after {
+  content: ''; position: absolute; top: 1px; left: 3px;
+  width: 5px; height: 8px; border: 2px solid white;
+  border-top: none; border-left: none; transform: rotate(40deg);
+}
+.check-item span { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.02em; }
+.f-divider { border: none; border-top: 1px solid var(--line); margin: 1.8rem 0; }
+.submit-btn {
+  width: 100%; background: var(--green); color: var(--white); border: none;
+  padding: 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  font-weight: 500; letter-spacing: 0.05em; cursor: pointer;
+  border-radius: 2px; margin-top: 0.5rem; transition: opacity 0.2s;
+}
+.submit-btn:hover { opacity: 0.88; }
+.f-note { font-size: 0.72rem; color: #aaa; text-align: center; margin-top: 0.8rem; line-height: 1.7; }
+.form-success {
+  display: none; padding: 4rem 2rem; text-align: center;
+  background: var(--white); border: 1px solid var(--line); border-radius: 2px;
+}
+.form-success.show { display: block; }
+.form-success h3 {
+  font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 1rem; line-height: 1.2;
+}
+.form-success h3 em { font-style: italic; color: var(--green); }
+.form-success p { font-size: 0.9rem; line-height: 1.8; color: var(--mid); }
+
+/* FOOTER */
+footer {
+  padding: 3rem 3.5rem; background: var(--white);
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+.footer-logo span { color: var(--green); font-style: italic; }
+.footer-copy { font-size: 0.72rem; color: #bbb; letter-spacing: 0.05em; }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: 0.75rem; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--green); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero, .section, .apply { padding: 5rem 1.5rem; }
+  .hero { padding-top: 8rem; }
+  .hero-bottom, .overview-grid, .am-grid, .about-grid,
+  .offer-intro, .offer-grid, .apply-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .f-row { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Intro<span>Tech</span></a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#aim">Aim & Mission</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#offer">What We Offer</a></li>
+    <li><a href="#apply">Apply</a></li>
+  </ul>
+  <a href="#apply" class="nav-btn">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Proof-Based Education</div>
+  <h1>We don't certify<br>knowledge — we<br>prove <em>ability.</em></h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Intro Tech is a real-world experience system where students build live projects, use industry tools, and graduate with a portfolio that companies actually care about.</p>
+    <div class="hero-cta">
+      <a href="#apply" class="btn-primary">Apply to Join</a>
+      <a href="#overview" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section overview" id="overview">
+  <div class="section-inner">
+    <div class="label reveal">Overview</div>
+    <div class="overview-grid">
+      <div class="overview-left reveal">
+        <h2 class="section-title">A new kind of education system</h2>
+        <p>Traditional education asks you to learn theory, pass exams, and hope for a job. Intro Tech does the opposite — students build real projects from day one and prove their ability through actual work.</p>
+        <p>We are not a school or a course provider. We are a proof-based system that places real-world experience at the centre of everything. Students use the same tools companies use, work on real projects, and leave with a GitHub portfolio and live deployed applications.</p>
+        <p>The portfolio is the certificate. That is our model.</p>
+      </div>
+      <div class="overview-right reveal">
+        <div class="overview-stats">
+          <div class="stat">
+            <div class="num">100<em>%</em></div>
+            <div class="desc">Portfolio-based — no exams, no certificates, just proof of real work</div>
+          </div>
+          <div class="stat">
+            <div class="num">0<em>x</em></div>
+            <div class="desc">Student fees driving the model — clients and partners fund it instead</div>
+          </div>
+          <div class="stat">
+            <div class="num">Real</div>
+            <div class="desc">Industry tools from day one: GitHub, VS Code, Vercel, Jira</div>
+          </div>
+          <div class="stat">
+            <div class="num">Live</div>
+            <div class="desc">Every project deploys to a real URL — not a demo that only works locally</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIM & MISSION -->
+<section class="section aim-mission" id="aim">
+  <div class="section-inner">
+    <div class="label reveal">Aim & Mission</div>
+    <div class="am-grid reveal">
+      <div class="am-card">
+        <div class="label">Our Aim</div>
+        <h2 class="section-title">Close the gap between learning and employment</h2>
+        <p>Thousands of people complete courses and receive certificates every year — and still cannot get hired. Not because they lack ability, but because they have no proof of it. Intro Tech exists to solve exactly that problem.</p>
+        <p style="margin-top:1rem;">We aim to produce graduates who don't need to explain what they can do — because their portfolio already shows it.</p>
+        <span class="highlight">"Give every motivated person access to real-world experience — regardless of their background or financial situation."</span>
+      </div>
+      <div class="am-card">
+        <div class="label">Our Mission</div>
+        <h2 class="section-title">Build a proof-based system powered by real work</h2>
+        <p>Our mission is to create an education model where ability is measured through real projects, not exams — and where every student graduates with tangible, visible evidence of what they can build.</p>
+        <p style="margin-top:1rem;">We do this by combining structured mentorship with live client work, industry tools, and a culture of shipping — not just studying.</p>
+        <span class="highlight">"We don't certify knowledge. We prove ability through real-world work."</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="label reveal">About Us</div>
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <h2 class="section-title">Who we are and why we built this</h2>
+        <p>Intro Tech was founded on a simple frustration: the people who want to get into tech the most are often the ones who can least afford to spend years studying without guaranteed outcomes.</p>
+        <p>We built Intro Tech for the student who is <strong>motivated, willing to work hard, and ready to build real things</strong> — but who doesn't have access to the kind of experience that actually gets people hired.</p>
+        <p>We are a mentor-driven team. We believe the best way to learn is by doing — not by watching, reading, or memorising for an exam you'll forget in a week.</p>
+        <p>Our model is sustained through <strong>client work and partnerships</strong>, not student fees — because your energy should go into building, not worrying about whether you can afford to be here.</p>
+      </div>
+      <div class="about-right reveal">
+        <div class="value-row">
+          <span class="value-num">01</span>
+          <div class="value-text">
+            <h4>Proof Over Promises</h4>
+            <p>We don't ask you to trust a syllabus. We ask you to build something real and let the work speak for itself.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <span class="value-num">02</span>
+          <div class="value-text">
+            <h4>Mentorship, Not Lectures</h4>
+            <p>Every student works alongside a mentor who reviews code, guides decisions, and ensures quality before anything ships.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <span class="value-num">03</span>
+          <div class="value-text">
+            <h4>Community-Rooted</h4>
+            <p>We work with local businesses, NGOs, and schools to create real client projects rooted in the community.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <span class="value-num">04</span>
+          <div class="value-text">
+            <h4>Access Without Barriers</h4>
+            <p>Revenue comes from clients and partners — not from students. Talent is everywhere; opportunity should be too.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <span class="value-num">05</span>
+          <div class="value-text">
+            <h4>Ship or It Doesn't Count</h4>
+            <p>Every project goes live — mentor-reviewed, team-tested, deployed to a real URL. No exceptions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="section offer" id="offer">
+  <div class="section-inner">
+    <div class="offer-intro">
+      <div>
+        <div class="label reveal">What We Offer</div>
+        <h2 class="section-title reveal">Real experience.<br>Real tools.<br>Real proof.</h2>
+      </div>
+      <p class="reveal">Everything we offer is built around one goal: getting you from motivated beginner to someone with a portfolio of live, real-world projects — using the same tools companies actually hire for.</p>
+    </div>
+    <div class="offer-grid reveal">
+      <div class="offer-card">
+        <div class="oc-icon">💼</div>
+        <div class="oc-title">Real Project Experience</div>
+        <div class="oc-body">Work on internal platforms, local client builds, and realistic business scenarios. Every project is scoped, managed, and shipped — not practised in isolation.</div>
+      </div>
+      <div class="offer-card">
+        <div class="oc-icon">🛠️</div>
+        <div class="oc-title">Industry Tools Training</div>
+        <div class="oc-body">You'll use GitHub, VS Code, Vercel, and project management tools like Trello and Jira from day one — the exact stack used at real tech companies.</div>
+      </div>
+      <div class="offer-card">
+        <div class="oc-icon">📁</div>
+        <div class="oc-title">A Portfolio That Proves You</div>
+        <div class="oc-body">Leave with GitHub repositories, live deployed applications, and documented project work. That is your certificate — something companies can see and test.</div>
+      </div>
+      <div class="offer-card">
+        <div class="oc-icon">🧑‍🏫</div>
+        <div class="oc-title">Mentor-Led Guidance</div>
+        <div class="oc-body">Every student works under an experienced mentor who reviews code, gives honest feedback, and ensures quality before anything goes live.</div>
+      </div>
+      <div class="offer-card">
+        <div class="oc-icon">🤝</div>
+        <div class="oc-title">Team Collaboration</div>
+        <div class="oc-body">Work in teams using Git, pull requests, and code reviews — the same workflow used at companies worldwide. Collaboration is a skill we build deliberately.</div>
+      </div>
+      <div class="offer-card">
+        <div class="oc-icon">🚀</div>
+        <div class="oc-title">Live Deployment</div>
+        <div class="oc-body">Every project ships to a real URL. You'll graduate having deployed multiple real applications — not just local demos that live only on your laptop.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="section apply" id="apply">
+  <div class="section-inner">
+    <div class="label reveal">Join the Next Cohort</div>
+    <div class="apply-layout">
+      <div class="apply-left reveal">
+        <h2 class="section-title">Apply to<br>Intro Tech</h2>
+        <p>We're looking for people who want to build real things — not collect more certificates. If you're willing to work hard, collaborate honestly, and ship real software, this is for you.</p>
+        <div class="apply-promise">
+          <p>
+            <span>You'll get →</span> Real project experience<br>
+            <span>Tools →</span> GitHub, VS Code, Vercel, Jira<br>
+            <span>Output →</span> A live portfolio of deployed work<br>
+            <span>Support →</span> Mentorship at every step<br>
+            <span>Cost →</span> Revenue from clients, not students
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div id="appForm">
+          <div class="f-row">
+            <div class="field">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="First name">
+            </div>
+            <div class="field">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Last name">
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field">
+              <label>Email *</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label>Phone *</label>
+              <input type="tel" id="phone" placeholder="+27 __ ___ ____">
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field">
+              <label>City / Town *</label>
+              <input type="text" id="city" placeholder="Where are you based?">
+            </div>
+            <div class="field">
+              <label>Age</label>
+              <input type="number" id="age" placeholder="Your age" min="15" max="55">
+            </div>
+          </div>
+
+          <hr class="f-divider">
+
+          <div class="f-row">
+            <div class="field">
+              <label>Education Level</label>
+              <select id="education">
+                <option value="" disabled selected>Select level</option>
+                <option>Still in school (Grade 10–12)</option>
+                <option>Completed Matric</option>
+                <option>Some college / university</option>
+                <option>Diploma or degree</option>
+                <option>Self-taught / no formal qualification</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Current Status</label>
+              <select id="status">
+                <option value="" disabled selected>Select status</option>
+                <option>Full-time student</option>
+                <option>Employed full-time</option>
+                <option>Employed part-time</option>
+                <option>Unemployed</option>
+                <option>Freelancing / self-employed</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-row solo">
+            <div class="field">
+              <label>Tech Experience Level *</label>
+              <select id="experience">
+                <option value="" disabled selected>Select your level</option>
+                <option>Complete beginner — no experience</option>
+                <option>Basic — tried some tutorials or courses</option>
+                <option>Some — built small personal projects</option>
+                <option>Solid — real project or work experience</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="f-divider">
+
+          <div class="field" style="margin-bottom:0.6rem;">
+            <label>Areas of Interest (select all that apply)</label>
+          </div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" value="frontend"><span>Frontend Development</span></label>
+            <label class="check-item"><input type="checkbox" value="backend"><span>Backend Development</span></label>
+            <label class="check-item"><input type="checkbox" value="fullstack"><span>Full Stack Development</span></label>
+            <label class="check-item"><input type="checkbox" value="design"><span>UI / UX Design</span></label>
+            <label class="check-item"><input type="checkbox" value="mobile"><span>Mobile Apps</span></label>
+            <label class="check-item"><input type="checkbox" value="pm"><span>Project Management</span></label>
+          </div>
+          <div class="f-row solo" style="margin-top:1rem;">
+            <div class="field">
+              <label>Time Available Per Week</label>
+              <select id="time">
+                <option value="" disabled selected>Select hours</option>
+                <option>5–10 hours per week</option>
+                <option>10–20 hours per week</option>
+                <option>20+ hours per week</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="f-divider">
+
+          <div class="f-row solo">
+            <div class="field">
+              <label>Why do you want to join Intro Tech? *</label>
+              <textarea id="motivation" placeholder="Tell us what brought you here. Be honest — we're not looking for a polished answer, we're looking for real intent."></textarea>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field">
+              <label>GitHub Username (if you have one)</label>
+              <input type="text" id="github" placeholder="github.com/yourusername">
+            </div>
+            <div class="field">
+              <label>How did you hear about us?</label>
+              <select id="source">
+                <option value="" disabled selected>Select one</option>
+                <option>Word of mouth / friend</option>
+                <option>Social media</option>
+                <option>WhatsApp group</option>
+                <option>School or university</option>
+                <option>Community event</option>
+                <option>Google / web search</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="submit-btn" onclick="submitForm()">Submit Application</button>
+          <p class="f-note">A real person will review your application within 5 business days. No spam.</p>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <h3>Application<br><em>received.</em></h3>
+          <p>Thank you — we'll read your application and be in touch within 5 business days.<br><br>In the meantime, if you don't have a GitHub account yet, go create one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Intro<span>Tech</span></a>
+  <div class="footer-links">
+    <a href="#overview">Overview</a>
+    <a href="#aim">Aim & Mission</a>
+    <a href="#about">About Us</a>
+    <a href="#offer">What We Offer</a>
+    <a href="#apply">Apply</a>
+  </div>
+  <p class="footer-copy">© 2025 Intro Tech</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  items.forEach(el => obs.observe(el));
+
+  function submitForm() {
+    const required = ['firstName','lastName','email','phone','city','experience','motivation'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || !el.value.trim()) {
+        if (el) el.style.borderColor = '#c0392b';
+        valid = false;
+      } else { el.style.borderColor = ''; }
+    });
+    if (!valid) { alert('Please fill in all required fields marked with *.'); return; }
+    document.getElementById('appForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+    window.scrollTo({ top: document.getElementById('apply').offsetTop - 80, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
